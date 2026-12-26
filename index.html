@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#168b19"><title>د اراکوزیا پوهنتون | آنلاین ازموینې</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img src="campus.jpg" alt="د اراکوزیا پوهنتون ودانۍ" class="campus">
+  <div class="hero-shade"></div>
+  <div class="brand"><span class="badge">AU</span><div><h1>اراکوزیا پوهنتون</h1><p>ARAKOZIA UNIVERSITY</p></div></div>
+</header>
+<main class="wrap">
+  <section id="home" class="panel intro">
+    <span class="eyebrow">د آنلاین ازموینو سیستم</span><h2>خپله ازموینه په ډاډه زړه ورکړئ</h2>
+    <p>خپل معلومات ولیکئ، مضمون وټاکئ او د ازموینې لارښوونې په دقت ولولئ.</p>
+    <div class="notice"><b>د ازموینې اصول</b><ul><li>هرې پوښتنې ته ۲۰ ثانیې وخت لرئ.</li><li>د ځواب تر ټاکلو وروسته بله پوښتنه په اتومات ډول پرانیستل کېږي.</li><li>د پاڼې پرېښودل یا بل ټب ته تلل د ازموینې د محرومیت سبب کېږي.</li></ul></div>
+    <form id="startForm" class="form">
+      <label>د محصل نوم<input id="studentName" required maxlength="80" placeholder="خپل نوم ولیکئ"></label>
+      <label>د پلار نوم<input id="fatherName" required maxlength="80" placeholder="د پلار نوم ولیکئ"></label>
+      <label>د محصل ID نمبر<input id="studentId" required maxlength="50" placeholder="ID نمبر"></label>
+      <label>پوهنځی<input id="faculty" required maxlength="100" placeholder="پوهنځی"></label>
+      <label>ډیپارټمنټ<input id="department" required maxlength="100" placeholder="ډیپارټمنټ"></label>
+      <label>مضمون<select id="examSelect" required><option value="">د ازموینې د بارولو په حال کې...</option></select></label>
+      <button class="btn primary" type="submit">ازموینه پیل کړئ</button>
+    </form>
+  </section>
+  <section id="exam" class="panel hidden">
+    <div class="exam-top"><div><span class="eyebrow" id="examSubject">ازموینه</span><h2 id="examTitle"></h2></div><div class="timer"><strong id="timer">20</strong><small>ثانیې</small></div></div>
+    <div class="progress-line"><div id="progress"></div></div>
+    <div class="question-meta"><span id="questionNo">پوښتنه ۱</span><span id="totalQuestions"></span></div>
+    <h3 id="questionText" class="question"></h3>
+    <div id="options" class="options"></div>
+    <p class="muted">د انتخاب په کولو سره بلې پوښتنې ته ځئ.</p>
+  </section>
+  <section id="result" class="panel hidden result-panel">
+    <div class="result-mark">✓</div><h2>ازموینه بشپړه شوه</h2><p>ستاسو پایله ثبت شوه.</p>
+    <div class="result-number" id="finalMarks">—</div><div id="finalGrade" class="grade-pill"></div>
+    <button class="btn primary" onclick="location.reload()">بېرته سرپاڼې ته</button>
+  </section>
+  <section id="admin" class="panel hidden">
+    <div class="admin-head"><div><span class="eyebrow">د ادارې مدیریت</span><h2>د ازموینو اداره</h2></div><button id="logout" class="btn light">وتل</button></div>
+    <div id="adminLogin"><label>د ادارې پټنوم<input id="adminPassword" type="password" placeholder="پټنوم"></label><button id="loginBtn" class="btn primary">ننوتل</button></div>
+    <div id="adminArea" class="hidden">
+      <div class="admin-grid">
+        <form id="createExamForm" class="subpanel"><h3>نوې ازموینه</h3><label>د ازموینې نوم<input id="newTitle" required></label><label>مضمون<input id="newSubject" required></label><label>د پیل نېټه او وخت<input id="startAt" type="datetime-local" required></label><label>د پای نېټه او وخت<input id="endAt" type="datetime-local" required></label><button class="btn primary">ازموینه جوړه کړئ</button></form>
+        <form id="questionForm" class="subpanel"><h3>پوښتنه اضافه کړئ</h3><label>ازموینه<select id="questionExam"></select></label><label>پوښتنه<textarea id="questionInput" required rows="3"></textarea></label><div class="choices">
+          <label>الف<input id="opt0" required></label><label>ب<input id="opt1" required></label><label>ج<input id="opt2" required></label><label>د<input id="opt3" required></label></div>
+          <label>سم ځواب<select id="correct"><option value="0">الف</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select></label><button class="btn primary">پوښتنه ثبت کړئ</button></form>
+      </div>
+      <h3>ازموینې</h3><div id="examList"></div>
+      <h3>د پایلو جدول</h3><button id="csvBtn" class="btn light">Excel / CSV راپور</button><div class="table-scroll"><table><thead><tr><th>نوم</th><th>د پلار نوم</th><th>ID</th><th>پوهنځی</th><th>ډیپارټمنټ</th><th>مضمون</th><th>نمرې</th><th>درجه</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+    </div>
+  </section>
+  <footer><span>اراکوزیا پوهنتون</span><span>Online Examination System</span></footer>
+</main>
+<button class="admin-link" id="adminLink" aria-label="د ادارې برخه">اداره</button>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
